@@ -1,0 +1,42 @@
+#include <stdio.h>   // Header file for input and output functions
+
+int main() {
+    int n, i, j, temp;          // Variables: n for number of elements, i & j for loops, temp for swapping
+    int arr[50];                // Declare an array to store up to 50 integers
+
+    // Step 1: Read number of elements
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
+
+    // Step 2: Read array elements from user
+    printf("Enter %d elements:\n", n);
+    for(i = 0; i < n; i++) {
+        scanf("%d", &arr[i]);
+    }
+
+    // Step 3: Display input array
+    printf("\nInput Array: ");
+    for(i = 0; i < n; i++) {
+        printf("%d ", arr[i]);
+    }
+
+    // Step 4: Perform Bubble Sort
+    for(i = 0; i < n - 1; i++) {               // Outer loop for passes
+        for(j = 0; j < n - i - 1; j++) {       // Inner loop for comparisons
+            if(arr[j] > arr[j + 1]) {          // If elements are in wrong order
+                temp = arr[j];                 // Swap arr[j] and arr[j+1]
+                arr[j] = arr[j + 1];
+                arr[j + 1] = temp;
+            }
+        }
+    }
+
+    // Step 5: Display sorted array
+    printf("\nSorted Array (Ascending Order): ");
+    for(i = 0; i < n; i++) {
+        printf("%d ", arr[i]);
+    }
+
+    printf("\n");   // New line for clean output
+    return 0;       // End of program
+}
